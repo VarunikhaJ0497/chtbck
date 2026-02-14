@@ -10,10 +10,7 @@ connectDB();
 const app = express();
 
 // CORS (Axios + Cookies/JWT safe)
-app.use(cors({
-  origin: "https://chtclient-h1zi.vercel.app",
-  credentials: true
-}));
+app.use(cors());
 
 app.use(express.json());
 
@@ -25,7 +22,7 @@ app.use("/api/users", require("./routes/user"));
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "https://chtclient-h1zi.vercel.app",
+    origin: "*",
     methods: ["GET", "POST"]
   }
 });
